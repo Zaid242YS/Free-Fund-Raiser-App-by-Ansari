@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreeRaise Pro - Fee-Free Fundraising for Small Businesses</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --panel:#ffffff;
+      --text:#142033;
+      --muted:#64748b;
+      --line:#dbe4f0;
+      --brand:#0f766e;
+      --brand-dark:#115e59;
+      --accent:#1d4ed8;
+      --success:#15803d;
+      --warning:#b45309;
+      --danger:#b91c1c;
+      --soft:#ecfeff;
+      --shadow:0 14px 30px rgba(15, 23, 42, 0.08);
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,#eef5fb 0%, #f8fbff 100%);
+      color:var(--text);
+    }
+
+    .app{
+      display:grid;
+      grid-template-columns:290px 1fr;
+      min-height:100vh;
+    }
+
+    .sidebar{
+      background:linear-gradient(180deg,#0f172a 0%, #10243c 100%);
+      color:#fff;
+      padding:24px 18px;
+      position:sticky;
+      top:0;
+      height:100vh;
+      overflow:auto;
+    }
+
+    .brand{
+      border:1px solid rgba(255,255,255,.12);
+      padding:18px;
+      border-radius:20px;
+      background:rgba(255,255,255,.06);
+      margin-bottom:22px;
+    }
+
+    .brand h1{
+      margin:0 0 8px 0;
+      font-size:1.5rem;
+      line-height:1.2;
+    }
+
+    .brand p{
+      margin:0;
+      font-size:.93rem;
+      color:#d6deea;
+      line-height:1.5;
+    }
+
+    .nav button{
+      width:100%;
+      border:none;
+      background:transparent;
+      color:#e2e8f0;
+      text-align:left;
+      padding:14px 14px;
+      margin-bottom:8px;
+      border-radius:14px;
+      cursor:pointer;
+      font-size:.98rem;
+      transition:.2s ease;
+    }
+
+    .nav button:hover,
+    .nav button.active{
+      background:rgba(255,255,255,.12);
+      color:#fff;
+    }
+
+    .mini-card{
+      margin-top:20px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:18px;
+      padding:16px;
+      background:rgba(255,255,255,.05);
+    }
+
+    .mini-card h3{
+      margin:0 0 10px 0;
+      font-size:1rem;
+    }
+
+    .mini-card p{
+      margin:0;
+      color:#d6deea;
+      font-size:.9rem;
+      line-height:1.5;
+    }
+
+    .content{
+      padding:24px;
+    }
+
+    .topbar{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      margin-bottom:22px;
+    }
+
+    .topbar h2{
+      margin:0;
+      font-size:1.8rem;
+    }
+
+    .topbar p{
+      margin:6px 0 0 0;
+      color:var(--muted);
+    }
+
+    .action-group{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    button, .btn{
+      border:none;
+      border-radius:12px;
+      padding:11px 16px;
+      cursor:pointer;
+      font-weight:700;
+      transition:.2s ease;
+    }
+
+    .btn-primary{
+      background:var(--brand);
+      color:#fff;
+    }
+    .btn-primary:hover{background:var(--brand-dark)}
+
+    .btn-secondary{
+      background:#e2e8f0;
+      color:#0f172a;
+    }
+
+    .btn-accent{
+      background:var(--accent);
+      color:#fff;
+    }
+
+    .btn-danger{
+      background:var(--danger);
+      color:#fff;
+    }
+
+    .btn-soft{
+      background:#f1f5f9;
+      color:#0f172a;
+      border:1px solid var(--line);
+    }
+
+    .panel{
+      background:var(--panel);
+      border:1px solid #e7eef7;
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+      margin-bottom:18px;
+    }
+
+    .section{
+      display:none;
+    }
+
+    .section.active{
+      display:block;
+    }
+
+    .grid{
+      display:grid;
+      gap:16px;
+    }
+
+    .grid-2{grid-template-columns:repeat(2, minmax(0,1fr))}
+    .grid-3{grid-template-columns:repeat(3, minmax(0,1fr))}
+    .grid-4{grid-template-columns:repeat(4, minmax(0,1fr))}
+
+    .metric{
+      padding:18px;
+      border-radius:18px;
+      background:linear-gradient(180deg,#ffffff 0%, #f8fbff 100%);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+    }
+
+    .metric .label{
+      color:var(--muted);
+      font-size:.9rem;
+      margin-bottom:8px;
+    }
+
+    .metric .value{
+      font-size:1.8rem;
+      font-weight:800;
+      margin-bottom:4px;
+    }
+
+    .metric .sub{
+      color:var(--muted);
+      font-size:.88rem;
+    }
+
+    label{
+      display:block;
+      margin-bottom:6px;
+      font-weight:700;
+      font-size:.94rem;
+    }
+
+    input, select, textarea{
+      width:100%;
+      padding:12px 13px;
+      border:1px solid #cfd9e7;
+      border-radius:12px;
+      font-size:.95rem;
+      background:#fff;
+      color:var(--text);
+    }
+
+    textarea{
+      min-height:100px;
+      resize:vertical;
+    }
+
+    .form-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+
+    .table-wrap{
+      overflow:auto;
+      border:1px solid var(--line);
+      border-radius:16px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:760px;
+      background:#fff;
+    }
+
+    th, td{
+      padding:12px 14px;
+      border-bottom:1px solid var(--line);
+      text-align:left;
+      font-size:.94rem;
+      vertical-align:top;
+    }
+
+    th{
+      background:#f8fafc;
+      color:#334155;
+      font-size:.88rem;
+      text-transform:uppercase;
+      letter-spacing:.04em;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:.78rem;
+      font-weight:700;
+    }
+
+    .badge-success{
+      background:#dcfce7;
+      color:#166534;
+    }
+
+    .badge-soft{
+      background:#dbeafe;
+      color:#1d4ed8;
+    }
+
+    .badge-warn{
+      background:#fef3c7;
+      color:#92400e;
+    }
+
+    .progress-wrap{
+      background:#e2e8f0;
+      border-radius:999px;
+      overflow:hidden;
+      height:18px;
+      margin-top:10px;
+    }
+
+    .progress-bar{
+      height:100%;
+      background:linear-gradient(90deg,var(--brand), var(--accent));
+      width:0%;
+      transition:.35s ease;
+    }
+
+    .feed{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      max-height:420px;
+      overflow:auto;
+    }
+
+    .feed-item{
+      padding:14px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:#fff;
+    }
+
+    .feed-item strong{
+      display:block;
+      margin-bottom:4px;
+    }
+
+    .helper{
+      color:var(--muted);
+      font-size:.9rem;
+      line-height:1.5;
+    }
+
+    .chart-box{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:18px;
+      background:linear-gradient(180deg,#fff 0%,#f9fcff 100%);
+    }
+
+    .bar-area{
+      display:flex;
+      align-items:flex-end;
+      gap:12px;
+      height:220px;
+      margin-top:18px;
+      border-bottom:1px solid var(--line);
+      padding-bottom:10px;
+    }
+
+    .bar-col{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-end;
+      gap:8px;
+    }
+
+    .bar{
+      width:100%;
+      max-width:58px;
+      border-radius:14px 14px 0 0;
+      background:linear-gradient(180deg,var(--accent),var(--brand));
+      min-height:8px;
+    }
+
+    .bar-label{
+      font-size:.8rem;
+      color:var(--muted);
+    }
+
+    .small{
+      font-size:.82rem;
+      color:var(--muted);
+    }
+
+    .flex{
+      display:flex;
+      gap:16px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .split{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .empty-state{
+      text-align:center;
+      padding:28px;
+      color:var(--muted);
+      border:1px dashed var(--line);
+      border-radius:16px;
+      background:#fbfdff;
+    }
+
+    @media (max-width: 1100px){
+      .grid-4{grid-template-columns:repeat(2, minmax(0,1fr))}
+      .grid-3{grid-template-columns:repeat(2, minmax(0,1fr))}
+    }
+
+    @media (max-width: 860px){
+      .app{grid-template-columns:1fr}
+      .sidebar{
+        position:relative;
+        height:auto;
+      }
+      .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+      .content{padding:18px}
+    }
+
+    @media print{
+      .sidebar, .action-group, .form-actions, .nav {display:none !important}
+      .app{grid-template-columns:1fr}
+      body{background:#fff}
+      .panel,.metric{box-shadow:none}
+      .section{display:block !important}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>FreeRaise Pro</h1>
+        <p>Fee-free fundraising, campaign tracking, donor management, and event support tools for small businesses.</p>
+      </div>
+
+      <nav class="nav">
+        <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+        <button class="tab-btn" data-tab="campaigns">Campaign Builder</button>
+        <button class="tab-btn" data-tab="donation-form">Donation Form</button>
+        <button class="tab-btn" data-tab="donors">Donor CRM</button>
+        <button class="tab-btn" data-tab="events">Events & Tickets</button>
+        <button class="tab-btn" data-tab="analytics">Analytics</button>
+        <button class="tab-btn" data-tab="settings">Platform Settings</button>
+      </nav>
+
+      <div class="mini-card">
+        <h3>Included Features</h3>
+        <p>
+          Campaign pages, donation logging, recurring support tracking, donor records,
+          event ticket management, exports, and dashboard reporting.
+        </p>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="topbar">
+        <div>
+          <h2>Fundraising Platform Builder</h2>
+          <p>Create and manage your fee-free fundraising operation for your business from one dashboard.</p>
+        </div>
+        <div class="action-group">
+          <button class="btn btn-primary" onclick="saveData()">Save Data</button>
+          <button class="btn btn-accent" onclick="window.print()">Print / Save PDF</button>
+          <button class="btn btn-secondary" onclick="exportDonationsCSV()">Export Donations CSV</button>
+          <button class="btn btn-danger" onclick="clearAllData()">Clear All Data</button>
+        </div>
+      </div>
+
+      <section id="dashboard" class="section active">
+        <div class="grid grid-4">
+          <div class="metric">
+            <div class="label">Total Raised</div>
+            <div class="value" id="metricTotalRaised">$0</div>
+            <div class="sub">Across all campaigns and events</div>
+          </div>
+          <div class="metric">
+            <div class="label">Supporters</div>
+            <div class="value" id="metricSupporters">0</div>
+            <div class="sub">Unique donors and buyers</div>
+          </div>
+          <div class="metric">
+            <div class="label">Recurring Supporters</div>
+            <div class="value" id="metricRecurring">0</div>
+            <div class="sub">Monthly or repeat support</div>
+          </div>
+          <div class="metric">
+            <div class="label">Average Gift</div>
+            <div class="value" id="metricAverageGift">$0</div>
+            <div class="sub">Average recorded contribution</div>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top:16px;">
+          <div class="panel">
+            <div class="split">
+              <div>
+                <h3 style="margin:0 0 6px 0;">Campaign Goal Progress</h3>
+                <div class="helper">Combined progress against your active fundraising goal.</div>
+              </div>
+              <div class="badge badge-soft" id="goalPercentLabel">0% reached</div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-bar" id="goalProgressBar"></div>
+            </div>
+            <div class="flex" style="margin-top:12px;">
+              <div><strong id="goalRaisedValue">$0</strong><div class="small">Raised</div></div>
+              <div><strong id="goalTargetValue">$0</strong><div class="small">Target</div></div>
+              <div><strong id="goalRemainingValue">$0</strong><div class="small">Remaining</div></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-top:0;">Recent Activity</h3>
+            <div id="recentFeed" class="feed"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-top:0;">Quick Donation Entry</h3>
+          <div class="grid grid-3">
+            <div>
+              <label>Supporter Name</label>
+              <input id="quickName" type="text" placeholder="Enter name" />
+            </div>
+            <div>
+              <label>Email</label>
+              <input id="quickEmail" type="email" placeholder="Enter email" />
+            </div>
+            <div>
+              <label>Amount</label>
+              <input id="quickAmount" type="number" min="1" step="0.01" placeholder="50.00" />
+            </div>
+            <div>
+              <label>Campaign</label>
+              <select id="quickCampaign"></select>
+            </div>
+            <div>
+              <label>Payment Type</label>
+              <select id="quickType">
+                <option value="One-Time">One-Time</option>
+                <option value="Recurring">Recurring</option>
+                <option value="Ticket">Ticket</option>
+              </select>
+            </div>
+            <div>
+              <label>Note</label>
+              <input id="quickNote" type="text" placeholder="Optional note" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" onclick="addQuickDonation()">Add Contribution</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="campaigns" class="section">
+        <div class="panel">
+          <h3 style="margin-top:0;">Create a Campaign</h3>
+          <div class="grid grid-2">
+            <div>
+              <label>Campaign Title</label>
+              <input id="campaignTitle" type="text" placeholder="Spring Growth Campaign" />
+            </div>
+            <div>
+              <label>Target Goal ($)</label>
+              <input id="campaignGoal" type="number" min="1" step="0.01" placeholder="10000" />
+            </div>
+            <div>
+              <label>Category</label>
+              <select id="campaignCategory">
+                <option>Business Growth</option>
+                <option>Equipment</option>
+                <option>Community Project</option>
+                <option>Expansion</option>
+                <option>Emergency Relief</option>
+                <option>Product Launch</option>
+              </select>
+            </div>
+            <div>
+              <label>Status</label>
+              <select id="campaignStatus">
+                <option>Active</option>
+                <option>Planning</option>
+                <option>Completed</option>
+              </select>
+            </div>
+            <div class="grid-col-span-2" style="grid-column:1 / -1;">
+              <label>Description</label>
+              <textarea id="campaignDesc" placeholder="Describe your campaign, mission, story, and how the money will be used."></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" onclick="createCampaign()">Create Campaign</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="split">
+            <div>
+              <h3 style="margin:0 0 6px 0;">Campaign List</h3>
+              <div class="helper">Use campaigns to separate your fundraising goals and track progress by initiative.</div>
+            </div>
+          </div>
+          <div id="campaignList"></div>
+        </div>
+      </section>
+
+      <section id="donation-form" class="section">
+        <div class="grid grid-2">
+          <div class="panel">
+            <h3 style="margin-top:0;">Support Form Builder</h3>
+            <div class="grid grid-2">
+              <div>
+                <label>Public Form Title</label>
+                <input id="formTitle" type="text" value="Support Our Business Growth" />
+              </div>
+              <div>
+                <label>Suggested Amount 1</label>
+                <input id="suggest1" type="number" value="25" />
+              </div>
+              <div>
+                <label>Suggested Amount 2</label>
+                <input id="suggest2" type="number" value="50" />
+              </div>
+              <div>
+                <label>Suggested Amount 3</label>
+                <input id="suggest3" type="number" value="100" />
+              </div>
+              <div>
+                <label>Default Campaign</label>
+                <select id="publicCampaign"></select>
+              </div>
+              <div>
+                <label>Recurring Option</label>
+                <select id="recurringOption">
+                  <option>Enabled</option>
+                  <option>Disabled</option>
+                </select>
+              </div>
+              <div style="grid-column:1 / -1;">
+                <label>Form Message</label>
+                <textarea id="formMessage">Thank you for helping us grow with dignity, transparency, and community support.</textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" onclick="saveFormSettings()">Save Form Settings</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-top:0;">Live Preview</h3>
+            <div class="chart-box">
+              <h4 id="previewTitle" style="margin-top:0;">Support Our Business Growth</h4>
+              <p id="previewMessage" class="helper">Thank you for helping us grow with dignity, transparency, and community support.</p>
+              <div class="flex" style="margin:16px 0;">
+                <button class="btn btn-soft" id="amt1">$25</button>
+                <button class="btn btn-soft" id="amt2">$50</button>
+                <button class="btn btn-soft" id="amt3">$100</button>
+              </div>
+              <div class="grid">
+                <div>
+                  <label>Your Name</label>
+                  <input type="text" id="publicName" placeholder="Your name" />
+                </div>
+                <div>
+                  <label>Your Email</label>
+                  <input type="email" id="publicEmail" placeholder="Your email" />
+                </div>
+                <div>
+                  <label>Custom Amount</label>
+                  <input type="number" id="publicAmount" min="1" step="0.01" placeholder="Enter amount" />
+                </div>
+                <div>
+                  <label>Support Type</label>
+                  <select id="publicType">
+                    <option value="One-Time">One-Time</option>
+                    <option value="Recurring">Recurring</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Campaign</label>
+                  <select id="publicCampaignLive"></select>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary" onclick="submitPublicDonation()">Submit Support</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="donors" class="section">
+        <div class="panel">
+          <h3 style="margin-top:0;">Donor CRM</h3>
+          <div class="helper" style="margin-bottom:14px;">Every supporter entered through the donation form or quick entry appears here.</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Total Given</th>
+                  <th>Support Type</th>
+                  <th>Campaigns</th>
+                  <th>Last Gift</th>
+                </tr>
+              </thead>
+              <tbody id="donorTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="events" class="section">
+        <div class="panel">
+          <h3 style="margin-top:0;">Create Event or Ticketed Fundraiser</h3>
+          <div class="grid grid-3">
+            <div>
+              <label>Event Name</label>
+              <input id="eventName" type="text" placeholder="Business Community Dinner" />
+            </div>
+            <div>
+              <label>Ticket Price ($)</label>
+              <input id="eventPrice" type="number" min="0" step="0.01" placeholder="35" />
+            </div>
+            <div>
+              <label>Capacity</label>
+              <input id="eventCapacity" type="number" min="1" step="1" placeholder="100" />
+            </div>
+            <div>
+              <label>Date</label>
+              <input id="eventDate" type="date" />
+            </div>
+            <div>
+              <label>Linked Campaign</label>
+              <select id="eventCampaign"></select>
+            </div>
+            <div>
+              <label>Status</label>
+              <select id="eventStatus">
+                <option>Open</option>
+                <option>Sold Out</option>
+                <option>Closed</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" onclick="createEvent()">Create Event</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-top:0;">Events</h3>
+          <div id="eventList"></div>
+        </div>
+      </section>
+
+      <section id="analytics" class="section">
+        <div class="grid grid-2">
+          <div class="panel">
+            <h3 style="margin-top:0;">Monthly Support Chart</h3>
+            <div class="chart-box">
+              <div class="bar-area" id="barArea"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin-top:0;">Performance Summary</h3>
+            <div id="performanceSummary" class="helper"></div>
+            <div class="table-wrap" style="margin-top:14px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Campaign</th>
+                    <th>Goal</th>
+                    <th>Raised</th>
+                    <th>Progress</th>
+                  </tr>
+                </thead>
+                <tbody id="campaignAnalyticsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="settings" class="section">
+        <div class="panel">
+          <h3 style="margin-top:0;">Platform Settings</h3>
+          <div class="grid grid-2">
+            <div>
+              <label>Business Name</label>
+              <input id="businessName" type="text" placeholder="Your business name" />
+            </div>
+            <div>
+              <label>Default Overall Goal ($)</label>
+              <input id="overallGoal" type="number" min="1" step="0.01" value="10000" />
+            </div>
+            <div>
+              <label>Contact Email</label>
+              <input id="businessEmail" type="email" placeholder="support@yourbusiness.com" />
+            </div>
+            <div>
+              <label>Headline</label>
+              <input id="businessHeadline" type="text" placeholder="Helping our business grow through community support" />
+            </div>
+            <div style="grid-column:1 / -1;">
+              <label>Public Message</label>
+              <textarea id="businessStory" placeholder="Tell supporters why this effort matters."></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-top:0;">Built-In Features Summary</h3>
+          <div class="grid grid-3">
+            <div class="metric">
+              <div class="label">Fundraising Pages</div>
+              <div class="sub">Create campaigns with descriptions, goals, and status labels.</div>
+            </div>
+            <div class="metric">
+              <div class="label">Supporter CRM</div>
+              <div class="sub">Track names, emails, gifts, recurring support, and linked campaigns.</div>
+            </div>
+            <div class="metric">
+              <div class="label">Ticketed Events</div>
+              <div class="sub">Run events, set prices, and track attendance revenue.</div>
+            </div>
+            <div class="metric">
+              <div class="label">Exports</div>
+              <div class="sub">Download contribution records to CSV for reporting.</div>
+            </div>
+            <div class="metric">
+              <div class="label">Local Save</div>
+              <div class="sub">Data stays in browser storage for demos, prototypes, or MVPs.</div>
+            </div>
+            <div class="metric">
+              <div class="label">Printable Reports</div>
+              <div class="sub">Use print to PDF for summaries and internal reporting.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const state = {
+      settings: {
+        businessName: "",
+        overallGoal: 10000,
+        businessEmail: "",
+        businessHeadline: "",
+        businessStory: ""
+      },
+      formSettings: {
+        title: "Support Our Business Growth",
+        message: "Thank you for helping us grow with dignity, transparency, and community support.",
+        suggest1: 25,
+        suggest2: 50,
+        suggest3: 100,
+        recurringOption: "Enabled",
+        defaultCampaign: ""
+      },
+      campaigns: [],
+      donations: [],
+      events: []
+    };
+
+    function currency(n){
+      return "$" + Number(n || 0).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+    }
+
+    function shortDate(dateStr){
+      if(!dateStr) return "-";
+      const d = new Date(dateStr);
+      if(isNaN(d)) return dateStr;
+      return d.toLocaleDateString();
+    }
+
+    function generateId(prefix="id"){
+      return prefix + "_" + Math.random().toString(36).slice(2, 10);
+    }
+
+    function saveData(){
+      localStorage.setItem("freeRaiseProData", JSON.stringify(state));
+      alert("Your fundraising app data has been saved in this browser.");
+    }
+
+    function loadData(){
+      const saved = localStorage.getItem("freeRaiseProData");
+      if(saved){
+        try{
+          const parsed = JSON.parse(saved);
+          Object.assign(state, parsed);
+        }catch(e){}
+      } else {
+        seedDemoData();
+      }
+      populateSettingsForm();
+      refreshAll();
+    }
+
+    function clearAllData(){
+      if(confirm("This will erase all campaigns, donations, events, and settings from this browser. Continue?")){
+        localStorage.removeItem("freeRaiseProData");
+        location.reload();
+      }
+    }
+
+    function seedDemoData(){
+      const c1 = {
+        id: generateId("camp"),
+        title: "Shop Expansion Drive",
+        goal: 12000,
+        category: "Expansion",
+        status: "Active",
+        description: "Raise support for a new business space, supplies, and launch readiness."
+      };
+      const c2 = {
+        id: generateId("camp"),
+        title: "Equipment Upgrade Fund",
+        goal: 6000,
+        category: "Equipment",
+        status: "Active",
+        description: "Support the purchase of better equipment to improve product quality and service."
+      };
+      state.campaigns.push(c1, c2);
+
+      state.donations.push(
+        { id: generateId("don"), name:"Amina Kareem", email:"amina@example.com", amount:100, type:"One-Time", campaignId:c1.id, campaignTitle:c1.title, note:"Launch support", date:new Date().toISOString() },
+        { id: generateId("don"), name:"Bilal Rahman", email:"bilal@example.com", amount:35, type:"Recurring", campaignId:c2.id, campaignTitle:c2.title, note:"Monthly support", date:new Date().toISOString() },
+        { id: generateId("don"), name:"Sara H.", email:"sara@example.com", amount:250, type:"One-Time", campaignId:c1.id, campaignTitle:c1.title, note:"Community contribution", date:new Date().toISOString() }
+      );
+
+      state.events.push({
+        id: generateId("evt"),
+        name:"Networking Dinner",
+        price:40,
+        capacity:75,
+        sold:18,
+        date:new Date().toISOString().slice(0,10),
+        campaignId:c1.id,
+        campaignTitle:c1.title,
+        status:"Open"
+      });
+
+      state.formSettings.defaultCampaign = c1.id;
+      state.settings.businessName = "Your Business";
+      state.settings.overallGoal = 18000;
+    }
+
+    function populateSettingsForm(){
+      document.getElementById("businessName").value = state.settings.businessName || "";
+      document.getElementById("overallGoal").value = state.settings.overallGoal || 10000;
+      document.getElementById("businessEmail").value = state.settings.businessEmail || "";
+      document.getElementById("businessHeadline").value = state.settings.businessHeadline || "";
+      document.getElementById("businessStory").value = state.settings.businessStory || "";
+
+      document.getElementById("formTitle").value = state.formSettings.title;
+      document.getElementById("formMessage").value = state.formSettings.message;
+      document.getElementById("suggest1").value = state.formSettings.suggest1;
+      document.getElementById("suggest2").value = state.formSettings.suggest2;
+      document.getElementById("suggest3").value = state.formSettings.suggest3;
+      document.getElementById("recurringOption").value = state.formSettings.recurringOption;
+    }
+
+    function saveSettings(){
+      state.settings.businessName = document.getElementById("businessName").value.trim();
+      state.settings.overallGoal = Number(document.getElementById("overallGoal").value || 0);
+      state.settings.businessEmail = document.getElementById("businessEmail").value.trim();
+      state.settings.businessHeadline = document.getElementById("businessHeadline").value.trim();
+      state.settings.businessStory = document.getElementById("businessStory").value.trim();
+      saveData();
+      refreshAll();
+      alert("Platform settings saved.");
+    }
+
+    function saveFormSettings(){
+      state.formSettings.title = document.getElementById("formTitle").value.trim();
+      state.formSettings.message = document.getElementById("formMessage").value.trim();
+      state.formSettings.suggest1 = Number(document.getElementById("suggest1").value || 0);
+      state.formSettings.suggest2 = Number(document.getElementById("suggest2").value || 0);
+      state.formSettings.suggest3 = Number(document.getElementById("suggest3").value || 0);
+      state.formSettings.recurringOption = document.getElementById("recurringOption").value;
+      state.formSettings.defaultCampaign = document.getElementById("publicCampaign").value;
+      saveData();
+      refreshPreview();
+      alert("Form settings saved.");
+    }
+
+    function createCampaign(){
+      const title = document.getElementById("campaignTitle").value.trim();
+      const goal = Number(document.getElementById("campaignGoal").value || 0);
+      const category = document.getElementById("campaignCategory").value;
+      const status = document.getElementById("campaignStatus").value;
+      const description = document.getElementById("campaignDesc").value.trim();
+
+      if(!title || goal <= 0){
+        alert("Please enter a campaign title and a valid goal.");
+        return;
+      }
+
+      state.campaigns.push({
+        id: generateId("camp"),
+        title, goal, category, status, description
+      });
+
+      document.getElementById("campaignTitle").value = "";
+      document.getElementById("campaignGoal").value = "";
+      document.getElementById("campaignDesc").value = "";
+
+      saveData();
+      refreshAll();
+      alert("Campaign created.");
+    }
+
+    function deleteCampaign(id){
+      if(!confirm("Delete this campaign?")) return;
+      state.campaigns = state.campaigns.filter(c => c.id !== id);
+      state.donations = state.donations.filter(d => d.campaignId !== id);
+      state.events = state.events.filter(e => e.campaignId !== id);
+      saveData();
+      refreshAll();
+    }
+
+    function createEvent(){
+      const name = document.getElementById("eventName").value.trim();
+      const price = Number(document.getElementById("eventPrice").value || 0);
+      const capacity = Number(document.getElementById("eventCapacity").value || 0);
+      const date = document.getElementById("eventDate").value;
+      const campaignId = document.getElementById("eventCampaign").value;
+      const status = document.getElementById("eventStatus").value;
+
+      const campaign = state.campaigns.find(c => c.id === campaignId);
+
+      if(!name || capacity <= 0){
+        alert("Please enter an event name and valid capacity.");
+        return;
+      }
+
+      state.events.push({
+        id: generateId("evt"),
+        name,
+        price,
+        capacity,
+        sold: 0,
+        date,
+        campaignId,
+        campaignTitle: campaign ? campaign.title : "Unassigned",
+        status
+      });
+
+      document.getElementById("eventName").value = "";
+      document.getElementById("eventPrice").value = "";
+      document.getElementById("eventCapacity").value = "";
+      document.getElementById("eventDate").value = "";
+
+      saveData();
+      refreshAll();
+      alert("Event created.");
+    }
+
+    function sellTicket(eventId){
+      const event = state.events.find(e => e.id === eventId);
+      if(!event) return;
+      if(event.sold >= event.capacity){
+        alert("This event is at capacity.");
+        return;
+      }
+
+      const buyerName = prompt("Buyer name:");
+      if(!buyerName) return;
+      const buyerEmail = prompt("Buyer email:") || "";
+      event.sold += 1;
+
+      state.donations.push({
+        id: generateId("don"),
+        name: buyerName,
+        email: buyerEmail,
+        amount: Number(event.price || 0),
+        type: "Ticket",
+        campaignId: event.campaignId,
+        campaignTitle: event.campaignTitle,
+        note: "Ticket purchase - " + event.name,
+        date: new Date().toISOString()
+      });
+
+      saveData();
+      refreshAll();
+      alert("Ticket recorded.");
+    }
+
+    function deleteEvent(id){
+      if(!confirm("Delete this event?")) return;
+      state.events = state.events.filter(e => e.id !== id);
+      saveData();
+      refreshAll();
+    }
+
+    function addDonation({name,email,amount,type,campaignId,note}){
+      const campaign = state.campaigns.find(c => c.id === campaignId);
+      state.donations.unshift({
+        id: generateId("don"),
+        name: name || "Anonymous",
+        email: email || "",
+        amount: Number(amount || 0),
+        type: type || "One-Time",
+        campaignId: campaignId || "",
+        campaignTitle: campaign ? campaign.title : "Unassigned",
+        note: note || "",
+        date: new Date().toISOString()
+      });
+    }
+
+    function addQuickDonation(){
+      const name = document.getElementById("quickName").value.trim();
+      const email = document.getElementById("quickEmail").value.trim();
+      const amount = Number(document.getElementById("quickAmount").value || 0);
+      const campaignId = document.getElementById("quickCampaign").value;
+      const type = document.getElementById("quickType").value;
+      const note = document.getElementById("quickNote").value.trim();
+
+      if(amount <= 0){
+        alert("Please enter a valid amount.");
+        return;
+      }
+
+      addDonation({name,email,amount,type,campaignId,note});
+      document.getElementById("quickName").value = "";
+      document.getElementById("quickEmail").value = "";
+      document.getElementById("quickAmount").value = "";
+      document.getElementById("quickNote").value = "";
+      saveData();
+      refreshAll();
+      alert("Contribution added.");
+    }
+
+    function submitPublicDonation(){
+      const name = document.getElementById("publicName").value.trim();
+      const email = document.getElementById("publicEmail").value.trim();
+      const amount = Number(document.getElementById("publicAmount").value || 0);
+      const type = document.getElementById("publicType").value;
+      const campaignId = document.getElementById("publicCampaignLive").value;
+
+      if(amount <= 0){
+        alert("Please enter a valid contribution amount.");
+        return;
+      }
+      if(state.formSettings.recurringOption === "Disabled" && type === "Recurring"){
+        alert("Recurring support is disabled in the form settings.");
+        return;
+      }
+
+      addDonation({
+        name,
+        email,
+        amount,
+        type,
+        campaignId,
+        note: "Submitted via support form"
+      });
+
+      document.getElementById("publicName").value = "";
+      document.getElementById("publicEmail").value = "";
+      document.getElementById("publicAmount").value = "";
+      saveData();
+      refreshAll();
+      alert("Thank you. The support contribution has been recorded.");
+    }
+
+    function getCampaignRaised(campaignId){
+      return state.donations
+        .filter(d => d.campaignId === campaignId)
+        .reduce((sum, d) => sum + Number(d.amount || 0), 0);
+    }
+
+    function getUniqueSupporters(){
+      const seen = new Set();
+      state.donations.forEach(d => {
+        const key = (d.email || "").trim().toLowerCase() || d.name.trim().toLowerCase();
+        if(key) seen.add(key);
+      });
+      return seen.size;
+    }
+
+    function buildDonorCRM(){
+      const donorMap = {};
+      state.donations.forEach(d => {
+        const key = (d.email || d.name || "unknown").toLowerCase();
+        if(!donorMap[key]){
+          donorMap[key] = {
+            name: d.name || "Anonymous",
+            email: d.email || "-",
+            total: 0,
+            recurring: false,
+            campaigns: new Set(),
+            lastGift: d.date
+          };
+        }
+        donorMap[key].total += Number(d.amount || 0);
+        if(d.type === "Recurring") donorMap[key].recurring = true;
+        donorMap[key].campaigns.add(d.campaignTitle || "Unassigned");
+        if(new Date(d.date) > new Date(donorMap[key].lastGift)) donorMap[key].lastGift = d.date;
+      });
+      return Object.values(donorMap).sort((a,b) => b.total - a.total);
+    }
+
+    function refreshMetrics(){
+      const totalRaised = state.donations.reduce((sum,d) => sum + Number(d.amount || 0), 0);
+      const supporters = getUniqueSupporters();
+      const recurring = state.donations.filter(d => d.type === "Recurring").length;
+      const avgGift = state.donations.length ? totalRaised / state.donations.length : 0;
+      const goal = Number(state.settings.overallGoal || 0);
+      const pct = goal > 0 ? Math.min((totalRaised / goal) * 100, 100) : 0;
+      const remaining = Math.max(goal - totalRaised, 0);
+
+      document.getElementById("metricTotalRaised").textContent = currency(totalRaised);
+      document.getElementById("metricSupporters").textContent = supporters;
+      document.getElementById("metricRecurring").textContent = recurring;
+      document.getElementById("metricAverageGift").textContent = currency(avgGift);
+
+      document.getElementById("goalRaisedValue").textContent = currency(totalRaised);
+      document.getElementById("goalTargetValue").textContent = currency(goal);
+      document.getElementById("goalRemainingValue").textContent = currency(remaining);
+      document.getElementById("goalPercentLabel").textContent = pct.toFixed(1) + "% reached";
+      document.getElementById("goalProgressBar").style.width = pct + "%";
+    }
+
+    function refreshRecentFeed(){
+      const feed = document.getElementById("recentFeed");
+      feed.innerHTML = "";
+      const items = state.donations.slice(0,8);
+      if(items.length === 0){
+        feed.innerHTML = '<div class="empty-state">No recent support recorded yet.</div>';
+        return;
+      }
+      items.forEach(d => {
+        const div = document.createElement("div");
+        div.className = "feed-item";
+        div.innerHTML = `
+          <strong>${d.name || "Anonymous"} contributed ${currency(d.amount)}</strong>
+          <div class="small">${d.type} • ${d.campaignTitle || "Unassigned"} • ${shortDate(d.date)}</div>
+          <div class="helper">${d.note || ""}</div>
+        `;
+        feed.appendChild(div);
+      });
+    }
+
+    function refreshCampaignList(){
+      const wrap = document.getElementById("campaignList");
+      if(state.campaigns.length === 0){
+        wrap.innerHTML = '<div class="empty-state">No campaigns yet. Create your first campaign above.</div>';
+        return;
+      }
+
+      wrap.innerHTML = "";
+      state.campaigns.forEach(c => {
+        const raised = getCampaignRaised(c.id);
+        const pct = c.goal > 0 ? Math.min((raised / c.goal) * 100, 100) : 0;
+        const div = document.createElement("div");
+        div.className = "panel";
+        div.innerHTML = `
+          <div class="split">
+            <div>
+              <h4 style="margin:0 0 6px 0;">${c.title}</h4>
+              <div class="small">${c.category} • <span class="badge badge-soft">${c.status}</span></div>
+              <p class="helper" style="margin-top:8px;">${c.description || ""}</p>
+            </div>
+            <div class="flex">
+              <div><strong>${currency(raised)}</strong><div class="small">Raised</div></div>
+              <div><strong>${currency(c.goal)}</strong><div class="small">Goal</div></div>
+              <button class="btn btn-danger" onclick="deleteCampaign('${c.id}')">Delete</button>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar" style="width:${pct}%;"></div>
+          </div>
+          <div class="small" style="margin-top:8px;">${pct.toFixed(1)}% of goal reached</div>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    function refreshCampaignSelectors(){
+      const selectors = [
+        document.getElementById("quickCampaign"),
+        document.getElementById("publicCampaign"),
+        document.getElementById("publicCampaignLive"),
+        document.getElementById("eventCampaign")
+      ];
+
+      selectors.forEach(sel => {
+        sel.innerHTML = "";
+        if(state.campaigns.length === 0){
+          const opt = document.createElement("option");
+          opt.value = "";
+          opt.textContent = "No campaigns yet";
+          sel.appendChild(opt);
+          return;
+        }
+        state.campaigns.forEach(c => {
+          const opt = document.createElement("option");
+          opt.value = c.id;
+          opt.textContent = c.title;
+          sel.appendChild(opt);
+        });
+      });
+
+      if(state.formSettings.defaultCampaign){
+        document.getElementById("publicCampaign").value = state.formSettings.defaultCampaign;
+        document.getElementById("publicCampaignLive").value = state.formSettings.defaultCampaign;
+      }
+    }
+
+    function refreshPreview(){
+      document.getElementById("previewTitle").textContent = state.formSettings.title;
+      document.getElementById("previewMessage").textContent = state.formSettings.message;
+      document.getElementById("amt1").textContent = currency(state.formSettings.suggest1).replace(".00","");
+      document.getElementById("amt2").textContent = currency(state.formSettings.suggest2).replace(".00","");
+      document.getElementById("amt3").textContent = currency(state.formSettings.suggest3).replace(".00","");
+    }
+
+    function refreshDonorTable(){
+      const tbody = document.getElementById("donorTableBody");
+      const donors = buildDonorCRM();
+      tbody.innerHTML = "";
+      if(donors.length === 0){
+        tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state">No supporters recorded yet.</div></td></tr>`;
+        return;
+      }
+
+      donors.forEach(d => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${d.name}</td>
+          <td>${d.email}</td>
+          <td>${currency(d.total)}</td>
+          <td>${d.recurring ? '<span class="badge badge-success">Recurring</span>' : '<span class="badge badge-warn">One-Time / Ticket</span>'}</td>
+          <td>${Array.from(d.campaigns).join(", ")}</td>
+          <td>${shortDate(d.lastGift)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function refreshEventList(){
+      const wrap = document.getElementById("eventList");
+      if(state.events.length === 0){
+        wrap.innerHTML = '<div class="empty-state">No events created yet.</div>';
+        return;
+      }
+      wrap.innerHTML = "";
+
+      state.events.forEach(e => {
+        const revenue = Number(e.price || 0) * Number(e.sold || 0);
+        const pct = e.capacity > 0 ? Math.min((e.sold / e.capacity) * 100, 100) : 0;
+
+        const div = document.createElement("div");
+        div.className = "panel";
+        div.innerHTML = `
+          <div class="split">
+            <div>
+              <h4 style="margin:0 0 6px 0;">${e.name}</h4>
+              <div class="small">${shortDate(e.date)} • ${e.campaignTitle || "Unassigned"} • <span class="badge badge-soft">${e.status}</span></div>
+            </div>
+            <div class="flex">
+              <div><strong>${currency(e.price)}</strong><div class="small">Ticket Price</div></div>
+              <div><strong>${e.sold}/${e.capacity}</strong><div class="small">Sold</div></div>
+              <div><strong>${currency(revenue)}</strong><div class="small">Revenue</div></div>
+              <button class="btn btn-primary" onclick="sellTicket('${e.id}')">Sell Ticket</button>
+              <button class="btn btn-danger" onclick="deleteEvent('${e.id}')">Delete</button>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar" style="width:${pct}%;"></div>
+          </div>
+          <div class="small" style="margin-top:8px;">${pct.toFixed(1)}% of capacity filled</div>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    function refreshAnalytics(){
+      const barArea = document.getElementById("barArea");
+      const summary = document.getElementById("performanceSummary");
+      const campaignBody = document.getElementById("campaignAnalyticsBody");
+
+      const monthMap = {};
+      const monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      for(let i=0;i<12;i++) monthMap[i] = 0;
+
+      state.donations.forEach(d => {
+        const dt = new Date(d.date);
+        if(!isNaN(dt)) monthMap[dt.getMonth()] += Number(d.amount || 0);
+      });
+
+      const maxVal = Math.max(...Object.values(monthMap), 1);
+      barArea.innerHTML = "";
+
+      Object.keys(monthMap).forEach(m => {
+        const val = monthMap[m];
+        const col = document.createElement("div");
+        col.className = "bar-col";
+        const height = Math.max((val / maxVal) * 170, val > 0 ? 18 : 8);
+        col.innerHTML = `
+          <div class="small">${currency(val).replace(".00","")}</div>
+          <div class="bar" style="height:${height}px;"></div>
+          <div class="bar-label">${monthNames[m]}</div>
+        `;
+        barArea.appendChild(col);
+      });
+
+      const total = state.donations.reduce((s,d)=>s+Number(d.amount||0),0);
+      const tickets = state.donations.filter(d => d.type === "Ticket").reduce((s,d)=>s+Number(d.amount||0),0);
+      const recurring = state.donations.filter(d => d.type === "Recurring").reduce((s,d)=>s+Number(d.amount||0),0);
+      const oneTime = state.donations.filter(d => d.type === "One-Time").reduce((s,d)=>s+Number(d.amount||0),0);
+
+      summary.innerHTML = `
+        <p><strong>Total recorded support:</strong> ${currency(total)}</p>
+        <p><strong>One-time support:</strong> ${currency(oneTime)}</p>
+        <p><strong>Recurring support:</strong> ${currency(recurring)}</p>
+        <p><strong>Event and ticket revenue:</strong> ${currency(tickets)}</p>
+        <p><strong>Best use case for this app:</strong> a no-backend fundraising MVP, a prototype for client demos, or a local browser-based operations dashboard for a small business testing community-funded growth.</p>
+      `;
+
+      campaignBody.innerHTML = "";
+      if(state.campaigns.length === 0){
+        campaignBody.innerHTML = `<tr><td colspan="4"><div class="empty-state">No campaign data available.</div></td></tr>`;
+      } else {
+        state.campaigns.forEach(c => {
+          const raised = getCampaignRaised(c.id);
+          const pct = c.goal > 0 ? ((raised / c.goal) * 100).toFixed(1) : "0.0";
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${c.title}</td>
+            <td>${currency(c.goal)}</td>
+            <td>${currency(raised)}</td>
+            <td>${pct}%</td>
+          `;
+          campaignBody.appendChild(tr);
+        });
+      }
+    }
+
+    function exportDonationsCSV(){
+      if(state.donations.length === 0){
+        alert("No donations available to export.");
+        return;
+      }
+      const rows = [
+        ["Name","Email","Amount","Type","Campaign","Note","Date"],
+        ...state.donations.map(d => [
+          d.name || "",
+          d.email || "",
+          d.amount || 0,
+          d.type || "",
+          d.campaignTitle || "",
+          d.note || "",
+          d.date || ""
+        ])
+      ];
+
+      const csv = rows.map(r => r.map(cell => `"${String(cell).replace(/"/g,'""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "fundraising-donations.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function refreshAll(){
+      refreshCampaignSelectors();
+      refreshPreview();
+      refreshMetrics();
+      refreshRecentFeed();
+      refreshCampaignList();
+      refreshDonorTable();
+      refreshEventList();
+      refreshAnalytics();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.getElementById("amt1").addEventListener("click", ()=>document.getElementById("publicAmount").value = state.formSettings.suggest1);
+    document.getElementById("amt2").addEventListener("click", ()=>document.getElementById("publicAmount").value = state.formSettings.suggest2);
+    document.getElementById("amt3").addEventListener("click", ()=>document.getElementById("publicAmount").value = state.formSettings.suggest3);
+
+    loadData();
+  </script>
+</body>
+</html>
